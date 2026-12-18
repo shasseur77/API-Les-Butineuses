@@ -1,0 +1,63 @@
+@baseUrl = http://localhost:3000/api
+
+### Santé de l'API et de la base
+GET http://localhost:3000/health
+
+### 1. Créer un apiculteur
+POST {{baseUrl}}/apiculteurs
+Content-Type: application/json
+
+{
+  "numAdherent": 1,
+  "nom": "Dupont",
+  "prenom": "Marie",
+  "telephone": "0601020304",
+  "dateAdhesion": "2025-02-01"
+}
+
+### 2. Créer un rucher (lié à l'apiculteur 1)
+POST {{baseUrl}}/ruchers
+Content-Type: application/json
+
+{
+  "codeRucher": "RCH01",
+  "nomRucher": "Bois des Landes",
+  "commune": "Dinan",
+  "typeEmplacement": "lande",
+  "numAdherent": 1
+}
+
+### 3. Créer une variété de miel
+POST {{baseUrl}}/varietes
+Content-Type: application/json
+
+{
+  "codeVariete": "CHA",
+  "libelle": "châtaignier",
+  "couleur": "foncé"
+}
+
+### 4. Créer une ruche
+POST {{baseUrl}}/ruches
+Content-Type: application/json
+
+{
+  "numRuche": 101,
+  "modele": "Dadant",
+  "dateInstallation": "2025-03-15",
+  "anneeReine": 2024
+}
+
+### 5. Créer un emplacement (transhumance - clé composée)
+POST {{baseUrl}}/emplacements
+Content-Type: application/json
+
+{
+  "numRuche": 101,
+  "codeRucher": "RCH01",
+  "dateDebut": "2025-04-01",
+  "dateFin": null
+}
+
+### Vérifier la lecture avec relations
+GET {{baseUrl}}/ruchers
